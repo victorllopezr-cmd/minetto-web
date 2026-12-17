@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Minetto Estudio — Proyecto Monteprado</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Ruda:wght@400&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    :root {
+      --ink: #242421;
+      --stone: #777670;
+      --paper: #fbfaf7;
+      --sand: #e8e4dc;
+      --line: #dcd9d2;
+      --accent-one: #7f8e75;
+      --accent-two: #9a7863;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Ruda", sans-serif;
+      color: var(--ink);
+    }
+
+    .serif {
+      font-family: "Fraunces", serif;
+    }
+
+    .editorial-section {
+      scroll-margin-top: 2rem;
+    }
+
+    .nav-link {
+      font-family: "Etna Sans Serif", sans-serif;
+      transition: color .2s ease, transform .2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+      transform: translateX(4px);
+    }
+
+    .progress-fill {
+      transition: height .2s ease;
+    }
+
+    .reveal {
+      animation: reveal .85s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .reveal-delay {
+      animation: reveal .85s .16s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .image-wash {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(20,20,18,.52),
+          rgba(20,20,18,.05) 68%
+        );
+    }
+
+    .image-dark {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(20,20,18,.05),
+          rgba(20,20,18,.72)
+        );
+    }
+
+    .hairline {
+      border-color: var(--line);
+    }
+
+    .concept-rule {
+      width: 3rem;
+      height: 1px;
+      background: currentColor;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .number-callout {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(0,0,0,.45);
+    }
+
+    .number-callout span:first-child {
+      display: grid;
+      place-items: center;
+      width: 1.7rem;
+      height: 1.7rem;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 999px;
+      background: rgba(25,25,23,.35);
+      backdrop-filter: blur(4px);
+    }
+
+    .menu-panel {
+      transition:
+        transform .35s ease,
+        opacity .35s ease;
+    }
+
+    @media (max-width: 1023px) {
+
+      .side-nav {
+        transform: translateX(-110%);
+      }
+
+      .side-nav.is-open {
+        transform: translateX(0);
+      }
+
+      .menu-panel.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+    }
+
+  </style>
+
+  <script
+    src="https://cdn.tailwindcss.com/3.4.17"
+    type="text/javascript">
+  </script>
+
+</head>
+
+
+<body
+  class="w-full antialiased"
+  style="background: rgb(251, 250, 247);"
+>
+
+
+  <!-- ========================================================= -->
+  <!-- NAVEGACIÓN -->
+  <!-- ========================================================= -->
+
+  <aside
+    id="side-nav"
+    class="side-nav fixed left-0 top-0 z-40 flex h-full w-64 flex-col border-r hairline bg-[#fbfaf7] px-7 py-8 lg:translate-x-0"
+  >
+
+    <header>
+
+      <p
+        class="text-[11px] font-semibold tracking-[.18em]"
+        style="
+          color: rgb(36, 36, 33);
+          font-weight: 400;
+          font-style: normal;
+          font-size: 17px;
+        "
+      >
+        MINETTO ESTUDIO
+      </p>
+
+      <p
+        class="mt-3 max-w-[10rem] text-xs leading-5 text-[#777670]"
+        style="
+          color: rgb(119, 118, 112);
+          font-weight: 400;
+          font-style: normal;
+          font-size: 17px;
+        "
+      >
+        Proyecto Monteprado · 2026
+      </p>
+
+    </header>
+
+
+    <nav
+      aria-label="Índice del dossier"
+      class="mt-12"
+    >
+
+      <p
+        class="mb-4 text-[10px] font-semibold tracking-[.18em] text-[#777670]"
+        style="
+          color: rgb(119, 118, 112);
+          font-weight: 600;
+          font-style: normal;
+          font-size: 17px;
+        "
+      >
+        ÍNDICE
+      </p>
+
+      <ol class="space-y-3 text-xs">
+
+        <li>
+          <a
+            class="nav-link block text-[#777670]"
+            href="#portada"
+          >
+            01 — Portada
+          </a>
+        </li>
+
+        <li>
+          <a
+            class="nav-link block text-[#777670]"
+            href="#introduccion"
+          >
+            02 — Introducción
+          </a>
+        </li>
+
+        <li>
+          <a
+            class="nav-link block text-[#777670]"
+            href="#propuesta-01"
+          >
+            03 — Propuesta 01
+          </a>
+        </li>
+
+        <li>
+          <a
+            class="nav-link block text-[#777670]"
+            href="#vision"
+          >
+            04 — Visión general
+          </a>
+        </li>
+
+        <li>
+          <a
+            class="nav-link block text-[#777670]"
+            href="#propuesta-02"
+          >
+            06 — Propuesta 02
+          </a>
+        </li>
+
+        <li>
+          <a
+            class="nav-link block text-[#777670]"
+            href="#comparacion"
+          >
+            07 — Comparación
+          </a>
+        </li>
+
+        <li>
+          <a
+            class="nav-link block text-[#777670]"
+            href="#inversion"
+          >
+            08 — Inversión
+          </a>
+        </li>
+
+      </ol>
+
+    </nav>
+
+
+    <div class="mt-auto flex items-end gap-3">
+
+      <div class="h-20 w-px bg-[#dcd9d2]">
+
+        <div
+          id="progress-fill"
+          class="progress-fill w-px bg-[#242421]"
+          style="height: 0%"
+        ></div>
+
+      </div>
+
+      <p
+        id="progress-label"
+        class="text-[10px] font-semibold tracking-[.14em] text-[#777670]"
+      >
+        00%
+      </p>
+
+    </div>
+
+  </aside>
+
+
+  <!-- ========================================================= -->
+  <!-- BOTÓN MOBILE -->
+  <!-- ========================================================= -->
+
+  <button
+    id="menu-button"
+    type="button"
+    aria-label="Abrir índice"
+    aria-expanded="false"
+    class="fixed left-5 top-5 z-50 inline-flex h-11 w-11 items-center justify-center border hairline bg-[#fbfaf7] text-[#242421] shadow-sm lg:hidden focus:outline-none focus:ring-2 focus:ring-[#7f8e75]"
+  >
+
+    <svg
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M4 6h16"></path>
+      <path d="M4 12h16"></path>
+      <path d="M4 18h16"></path>
+    </svg>
+
+  </button>
+
+
+  <div
+    id="menu-backdrop"
+    class="menu-panel pointer-events-none fixed inset-0 z-30 bg-black/20 opacity-0 lg:hidden"
+  ></div>
+
+
+  <!-- ========================================================= -->
+  <!-- CONTENIDO -->
+  <!-- ========================================================= -->
+
+  <main class="w-full lg:pl-64">
+
+
+    <!-- ======================================================= -->
+    <!-- PORTADA -->
+    <!-- ======================================================= -->
+
+    <section
+      id="portada"
+      class="editorial-section relative flex h-[85vh] min-h-[650px] items-end overflow-hidden"
+    >
+
+      <img
+        loading="lazy"
+        class="absolute inset-0 h-full w-full object-cover"
+        src="img/portada.jpg"
+        alt="Acceso al proyecto Monteprado"
+      >
+
+      <div class="image-wash absolute inset-0"></div>
+
+
+      <div
+        class="relative z-10 w-full px-7 pb-12 pt-28 sm:px-12 md:px-16 md:pb-16 lg:px-20"
+      >
+
+        <div class="max-w-4xl text-white">
+
+          <p
+            class="reveal text-[11px] font-semibold tracking-[.22em]"
+            style="
+              color: rgb(255, 255, 255);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 17px;
+            "
+          >
+            MINETTO ESTUDIO
+          </p>
+
+          <p
+            class="reveal-delay mt-12 text-xs tracking-[.14em]"
+            style="
+              color: rgb(255, 255, 255);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 17px;
+            "
+          >
+            PROPUESTA DE DISEÑO
+          </p>
+
+          <h1
+            class="reveal-delay serif mt-5 max-w-4xl text-4xl leading-[1.04] sm:text-5xl md:text-7xl"
+            style="
+              color: rgb(255, 255, 255);
+              font-weight: 500;
+              font-style: normal;
+              font-size: 34px;
+            "
+          >
+            Proyecto Monteprado:
+            <br>
+            RECUPERACIÓN Y PUESTA EN VALOR DEL ACCESO
+          </h1>
+
+          <div
+            class="reveal-delay mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/35 pt-5 text-sm"
+          >
+
+            <p
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Paisajismo · Exteriorismo
+            </p>
+
+            <p
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Chillán
+            </p>
+
+            <p
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              2026
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================= -->
+    <!-- INTRODUCCIÓN -->
+    <!-- ======================================================= -->
+
+    <section
+      id="introduccion"
+      class="editorial-section px-7 py-24 sm:px-12 md:py-32 lg:px-20"
+    >
+
+      <div
+        class="grid max-w-6xl items-start gap-12 lg:grid-cols-[1fr_1.15fr]"
+      >
+
+        <div>
+
+          <p
+            class="text-[10px] font-semibold tracking-[.2em] text-[#777670]"
+            style="
+              color: rgb(119, 118, 112);
+              font-weight: 600;
+              font-style: normal;
+              font-size: 17px;
+            "
+          >
+            01 — INTRODUCCIÓN
+          </p>
+
+          <h2
+            class="serif mt-6 max-w-md text-4xl leading-[1.08] md:text-5xl"
+            style="
+              color: rgb(36, 36, 33);
+              font-weight: 500;
+              font-style: normal;
+              font-size: 26px;
+            "
+          >
+            Poner en valor lo existente
+          </h2>
+
+        </div>
+
+
+        <div>
+
+          <p
+            class="serif max-w-2xl text-2xl leading-[1.35] text-[#3c3b37]"
+            style="
+              color: rgb(60, 59, 55);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 17px;
+            "
+          >
+            Esta propuesta nace de la necesidad de ordenar y mejorar el acceso
+            al edificio Monteprado, recuperando la relación entre la arquitectura,
+            la circulación y el espacio exterior.
+
+            La intervención busca transformar un área actualmente poco definida
+            en un acceso más cuidado, funcional y coherente con la identidad del
+            conjunto, incorporando paisajismo y elementos de diseño que permitan
+            organizar el uso del espacio sin perder su carácter residencial.
+
+            Una propuesta que busca resolver una necesidad cotidiana y, al mismo
+            tiempo, devolverle presencia y valor al entorno del edificio.
+          </p>
+
+          <p
+            class="mt-8 max-w-xl text-base leading-7 text-[#777670]"
+            style="
+              color: rgb(119, 118, 112);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 17px;
+            "
+          >
+            Minetto Estudio diseña espacios que mejoran la forma de vivir,
+            integrando arquitectura, paisaje y funcionalidad para crear entornos
+            que conectan de manera natural con quienes los habitan.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <img
+        loading="lazy"
+        class="mt-16 h-[22rem] w-full object-cover md:h-[32rem]"
+        src="img/segunda.jpeg"
+        alt="Vista del acceso y entorno del proyecto Monteprado"
+      >
+
+    </section>
+
+
+    <!-- ======================================================= -->
+    <!-- PROPUESTA 01 -->
+    <!-- ======================================================= -->
+
+    <section
+      id="propuesta-01"
+      class="editorial-section bg-[#f1f0ec] px-7 py-24 sm:px-12 md:py-32 lg:px-20"
+    >
+
+      <div class="mx-auto max-w-6xl">
+
+        <div
+          class="flex flex-wrap items-end justify-between gap-7"
+        >
+
+          <div>
+
+            <p
+              class="text-[10px] font-semibold tracking-[.2em] text-[#596751]"
+              style="
+                color: rgb(89, 103, 81);
+                font-weight: 600;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              PROPUESTA 01
+            </p>
+
+            <h2
+              class="serif mt-5 text-4xl leading-[1.08] md:text-5xl"
+              style="
+                color: rgb(36, 36, 33);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 26px;
+              "
+            >
+              Crespón blanco
+            </h2>
+
+          </div>
+
+          <p
+            class="max-w-xs text-right text-xs leading-5 text-[#777670]"
+            style="
+              color: rgb(119, 118, 112);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 17px;
+            "
+          >
+            Imagen conceptual de referencia. No corresponde necesariamente al proyecto construido.
+          </p>
+
+        </div>
+
+
+        <img
+          loading="lazy"
+          class="mt-12 h-[26rem] w-full object-cover md:h-[38rem]"
+          src="img/final.png"
+          alt="Propuesta 01 — Crespón blanco"
+        >
+
+
+        <div
+          class="mt-14 grid gap-10 border-t hairline pt-10 md:grid-cols-[.7fr_1.3fr]"
+        >
+
+          <h3
+            class="text-[10px] font-semibold tracking-[.2em] text-[#596751]"
+            style="
+              color: rgb(89, 103, 81);
+              font-weight: 600;
+              font-style: normal;
+              font-size: 20px;
+            "
+          >
+            CONCEPTO
+          </h3>
+
+          <div>
+
+            <p
+              class="serif max-w-2xl text-2xl leading-[1.4]"
+              style="
+                color: rgb(36, 36, 33);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Una intervención de carácter contemporáneo que incorpora floración
+              y luminosidad al acceso, generando dos hitos vegetales que enmarcan
+              y jerarquizan la entrada al edificio.
+
+              El crespón blanco, de porte controlado y troncos múltiples, aporta
+              una presencia escultórica y una floración estival abundante que
+              contrasta con la materialidad pétrea de la fachada. Su composición
+              se complementa con una vegetación de bajo porte y textura liviana,
+              manteniendo una imagen limpia y ordenada.
+            </p>
+
+            <p
+              class="mt-7 text-sm italic leading-6 text-[#777670]"
+              style="
+                color: rgb(119, 118, 112);
+                font-weight: 400;
+                font-style: italic;
+                font-size: 17px;
+              "
+            >
+              La propuesta busca suavizar la escala arquitectónica del edificio
+              y reforzar visualmente su acceso, incorporando naturaleza sin
+              competir con la arquitectura existente.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================= -->
+    <!-- DETALLES -->
+    <!-- ======================================================= -->
+
+    <section
+      id="idea"
+      class="editorial-section px-7 py-28 sm:px-12 md:py-40 lg:px-20"
+    >
+
+      <div class="mx-auto max-w-6xl">
+
+        <h2
+          class="serif mt-5 text-4xl leading-[1.08] md:text-5xl"
+          style="
+            color: rgb(36, 36, 33);
+            font-weight: 500;
+            font-style: normal;
+            font-size: 26px;
+          "
+        >
+          DETALLES
+        </h2>
+
+
+        <div
+          class="mt-20 grid gap-12 md:grid-cols-3 md:gap-8"
+        >
+
+          <article class="border-t hairline pt-5">
+
+            <p
+              class="text-[10px] font-semibold tracking-[.18em] text-[#777670]"
+              style="
+                color: rgb(119, 118, 112);
+                font-weight: 600;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              01 — ESTRUCTURA
+            </p>
+
+            <p
+              class="serif mt-5 text-xl leading-[1.4]"
+              style="
+                color: rgb(36, 36, 33);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Los bolardos se incorporan como un elemento estructurante del
+              frente, definiendo el límite entre la vereda y la calzada y
+              ordenando el espacio exterior. Su repetición genera un ritmo visual
+              que acompaña la arquitectura y se integra con la nueva composición
+              paisajística.
+            </p>
+
+          </article>
+
+
+          <article class="border-t hairline pt-5">
+
+            <p
+              class="text-[10px] font-semibold tracking-[.18em] text-[#777670]"
+              style="
+                color: rgb(119, 118, 112);
+                font-weight: 600;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              02 — VALOR
+            </p>
+
+            <p
+              class="serif mt-5 text-xl leading-[1.4]"
+              style="
+                color: rgb(36, 36, 33);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Introducir textura, movimiento y presencia estacional.
+              El paisajismo no solo transforma la imagen del edificio:
+              construye identidad.
+
+              Una intervención vegetal cuidadosamente diseñada aporta calidez,
+              orden y carácter al acceso, mejora la percepción del entorno y
+              contribuye a la valorización del inmueble, fortaleciendo su
+              atractivo y percepción de calidad.
+            </p>
+
+          </article>
+
+
+          <article class="border-t hairline pt-5">
+
+            <p
+              class="text-[10px] font-semibold tracking-[.18em] text-[#777670]"
+              style="
+                color: rgb(119, 118, 112);
+                font-weight: 600;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              03 — MATERIALIDAD
+            </p>
+
+            <p
+              class="serif mt-5 text-xl leading-[1.4]"
+              style="
+                color: rgb(36, 36, 33);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Se mantienen los pavimentos, baldosas y demás materialidades
+              existentes, buscando que la intervención se integre de manera
+              coherente con la arquitectura sin alterar su identidad. Resalta
+              un macetero en tonos de la fachada que delimita el espacio para
+              los contenedores de residuos.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================= -->
+    <!-- VISIÓN GENERAL -->
+    <!-- ======================================================= -->
+
+    <section
+      id="vision"
+      class="editorial-section bg-[#242421] px-7 py-24 text-white sm:px-12 md:py-32 lg:px-20"
+    >
+
+      <div class="mx-auto max-w-6xl">
+
+        <div
+          class="flex flex-wrap items-end justify-between gap-6"
+        >
+
+          <h2
+            class="serif text-4xl md:text-5xl"
+            style="
+              color: rgb(255, 255, 255);
+              font-weight: 500;
+              font-style: normal;
+              font-size: 26px;
+            "
+          >
+            Visión general
+          </h2>
+
+          <p
+            class="text-xs tracking-[.1em] text-white/70"
+            style="
+              color: rgb(255, 255, 255);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 17px;
+            "
+          >
+            Esquema conceptual de referencia
+          </p>
+
+        </div>
+
+
+        <div
+          class="relative mt-12 overflow-hidden"
+        >
+
+          <img
+            loading="lazy"
+            class="h-[28rem] w-full object-contain opacity-85 md:h-[40rem]"
+            src="img/mejoramiento.png"
+            alt="Lámina conceptual del proyecto Monteprado"
+          >
+
+          <div class="absolute inset-0 bg-black/20"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================= -->
+    <!-- PROPUESTA 02 -->
+    <!-- ======================================================= -->
+
+    <section
+      id="propuesta-02"
+      class="editorial-section bg-[#f4efeb] px-7 py-24 sm:px-12 md:py-32 lg:px-20"
+    >
+
+      <div class="mx-auto max-w-6xl">
+
+        <div
+          class="flex flex-wrap items-end justify-between gap-7"
+        >
+
+          <div>
+
+            <p
+              class="text-[10px] font-semibold tracking-[.2em] text-[#9a7863]"
+              style="
+                color: rgb(154, 120, 99);
+                font-weight: 600;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              PROPUESTA 02
+            </p>
+
+            <h2
+              class="serif mt-5 text-4xl leading-[1.08] md:text-5xl"
+              style="
+                color: rgb(36, 36, 33);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 26px;
+              "
+            >
+              Nandina
+            </h2>
+
+          </div>
+
+          <p
+            class="max-w-xs text-right text-xs leading-5 text-[#777670]"
+            style="
+              color: rgb(119, 118, 112);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 17px;
+            "
+          >
+            Imagen conceptual de referencia. No corresponde necesariamente al proyecto construido.
+          </p>
+
+        </div>
+
+
+        <img
+          loading="lazy"
+          class="mt-12 h-[26rem] w-full object-cover md:h-[38rem]"
+          src="img/tercera.png"
+          alt="Propuesta 02 — Nandina"
+        >
+
+
+        <div
+          class="mt-14 grid gap-10 border-t hairline pt-10 md:grid-cols-[.7fr_1.3fr]"
+        >
+
+          <h3
+            class="text-[10px] font-semibold tracking-[.2em] text-[#9a7863]"
+            style="
+              color: rgb(154, 120, 99);
+              font-weight: 600;
+              font-style: normal;
+              font-size: 20px;
+            "
+          >
+            CONCEPTO
+          </h3>
+
+          <div>
+
+            <p
+              class="serif max-w-2xl text-2xl leading-[1.4]"
+              style="
+                color: rgb(36, 36, 33);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Una propuesta que incorpora la vegetación como elemento vertical
+              y estructurante, aportando presencia sin competir con la
+              arquitectura existente.
+
+              La nandina introduce una textura ligera y cambiante, generando
+              un acceso más vegetal, ordenado y contemporáneo.
+
+              Los maceteros de geometría cuadrada refuerzan la composición
+              arquitectónica y delimitan el acceso con una intervención limpia
+              y precisa.
+            </p>
+
+            <p
+              class="mt-7 text-sm italic leading-6 text-[#777670]"
+              style="
+                color: rgb(119, 118, 112);
+                font-weight: 400;
+                font-style: italic;
+                font-size: 17px;
+              "
+            >
+              Nandinas como elemento protagonista, contenidas en maceteros
+              cuadrados de proporción controlada.
+
+              La composición busca liberar visualmente los tallos y destacar
+              la estructura vegetal, evitando una masa excesiva de follaje.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div
+          class="mt-16 grid gap-6 border-t hairline pt-8 md:grid-cols-3"
+        >
+
+          <div>
+
+            <p
+              class="text-[10px] font-semibold tracking-[.16em] text-[#9a7863]"
+              style="
+                color: rgb(154, 120, 99);
+                font-weight: 600;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              PALETA
+            </p>
+
+            <p
+              class="mt-3 text-sm leading-6 text-[#777670]"
+              style="
+                color: rgb(119, 118, 112);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Una paleta vegetal dinámica y estacional, donde el follaje de
+              la Nandina es el principal recurso cromático.
+
+              Los verdes frescos de primavera y verano evolucionan
+              progresivamente hacia tonos cobrizos, anaranjados, rojos y
+              borgoña durante los meses fríos, generando una fachada que
+              cambia de carácter a lo largo del año.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <p
+              class="text-[10px] font-semibold tracking-[.16em] text-[#9a7863]"
+              style="
+                color: rgb(154, 120, 99);
+                font-weight: 600;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              MATERIALIDAD
+            </p>
+
+            <p
+              class="mt-3 text-sm leading-6 text-[#777670]"
+              style="
+                color: rgb(119, 118, 112);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Maceteros de terminación clara y geometría cuadrada, en diálogo
+              con los tonos beige de la fachada. Se mantienen los pavimentos,
+              baldosas, bolardos y materialidades actuales, buscando que la
+              nueva intervención se integre sin alterar la arquitectura.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <p
+              class="text-[10px] font-semibold tracking-[.16em] text-[#9a7863]"
+              style="
+                color: rgb(154, 120, 99);
+                font-weight: 600;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              DETALLES
+            </p>
+
+            <p
+              class="mt-3 text-sm leading-6 text-[#777670]"
+              style="
+                color: rgb(119, 118, 112);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              La imagen es referencial y muestra el desarrollo de dos nandinas
+              domésticas en estado adulto de aproximadamente 3 años después de
+              ser plantado.
+
+              Se considera mejorar, con algunas especies vegetales, la jardinera
+              existente en la fachada.
+
+              Se considera una jardinera rectangular para delimitar área de
+              contenedores de residuos.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================= -->
+    <!-- COMPARACIÓN -->
+    <!-- ======================================================= -->
+
+    <section
+      id="comparacion"
+      class="editorial-section px-7 py-24 sm:px-12 md:py-32 lg:px-20"
+    >
+
+      <div class="mx-auto max-w-6xl">
+
+        <h2
+          class="serif text-4xl md:text-5xl"
+          style="
+            color: rgb(36, 36, 33);
+            font-weight: 500;
+            font-style: normal;
+            font-size: 26px;
+          "
+        >
+          Comparación
+        </h2>
+
+
+        <div class="mt-14 overflow-x-auto">
+
+          <table
+            class="w-full min-w-[620px] border-collapse text-left"
+          >
+
+            <thead>
+
+              <tr class="border-b-2 border-[#242421]">
+
+                <th
+                  class="pb-5 text-[10px] font-semibold tracking-[.16em] text-[#777670]"
+                ></th>
+
+                <th
+                  class="pb-5 text-[11px] font-semibold tracking-[.16em]"
+                  style="
+                    color: rgb(36, 36, 33);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  PROPUESTA 01
+                </th>
+
+                <th
+                  class="pb-5 text-[11px] font-semibold tracking-[.16em]"
+                  style="
+                    color: rgb(36, 36, 33);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  PROPUESTA 02
+                </th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              <tr class="border-b hairline">
+
+                <th
+                  class="py-6 text-xs font-semibold"
+                  style="
+                    color: rgb(36, 36, 33);
+                    font-weight: 600;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  Continuación de piso
+                </th>
+
+                <td
+                  class="py-6 text-sm text-[#777670]"
+                  style="
+                    color: rgb(119, 118, 112);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  $ 2.075.000.-
+                </td>
+
+                <td
+                  class="py-6 text-sm text-[#777670]"
+                  style="
+                    color: rgb(119, 118, 112);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  $ 2.075.000.-
+                </td>
+
+              </tr>
+
+
+              <tr class="border-b hairline">
+
+                <th
+                  class="py-6 text-xs font-semibold"
+                  style="
+                    color: rgb(36, 36, 33);
+                    font-weight: 600;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  Bolardos de seguridad
+                </th>
+
+                <td
+                  class="py-6 text-sm text-[#777670]"
+                  style="
+                    color: rgb(119, 118, 112);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  $ 1.376.000.-
+                </td>
+
+                <td
+                  class="py-6 text-sm text-[#777670]"
+                  style="
+                    color: rgb(119, 118, 112);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  $ 1.376.000.-
+                </td>
+
+              </tr>
+
+
+              <tr class="border-b hairline">
+
+                <th
+                  class="py-6 text-xs font-semibold"
+                  style="
+                    color: rgb(36, 36, 33);
+                    font-weight: 600;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  Materialidades
+                </th>
+
+                <td
+                  class="py-6 text-sm text-[#777670]"
+                  style="
+                    color: rgb(119, 118, 112);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  $ 460.000.-
+                </td>
+
+                <td
+                  class="py-6 text-sm text-[#777670]"
+                  style="
+                    color: rgb(119, 118, 112);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  $ 1.040.000.-
+                </td>
+
+              </tr>
+
+
+              <tr class="border-b hairline">
+
+                <th
+                  class="py-6 text-xs font-semibold"
+                  style="
+                    color: rgb(36, 36, 33);
+                    font-weight: 600;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  Provisión vegetal
+                </th>
+
+                <td
+                  class="py-6 text-sm text-[#777670]"
+                  style="
+                    color: rgb(119, 118, 112);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  $ 410.000.-
+                </td>
+
+                <td
+                  class="py-6 text-sm text-[#777670]"
+                  style="
+                    color: rgb(119, 118, 112);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  $ 330.000.-
+                </td>
+
+              </tr>
+
+
+              <tr class="border-b hairline">
+
+                <th
+                  class="py-6 text-xs font-semibold"
+                  style="
+                    color: rgb(36, 36, 33);
+                    font-weight: 600;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  Inversión total
+                </th>
+
+                <td
+                  class="py-6 text-sm text-[#777670]"
+                  style="
+                    color: rgb(119, 118, 112);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  $ 4.321.000.-
+                </td>
+
+                <td
+                  class="py-6 text-sm text-[#777670]"
+                  style="
+                    color: rgb(119, 118, 112);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 17px;
+                  "
+                >
+                  $ 4.821.000.-
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================= -->
+    <!-- INVERSIÓN -->
+    <!-- ======================================================= -->
+
+    <section
+      id="inversion"
+      class="editorial-section bg-[#242421] px-7 py-24 text-white sm:px-12 md:py-32 lg:px-20"
+    >
+
+      <div class="mx-auto max-w-6xl">
+
+        <h2
+          class="serif text-4xl md:text-5xl"
+          style="
+            color: rgb(255, 255, 255);
+            font-weight: 500;
+            font-style: normal;
+            font-size: 26px;
+          "
+        >
+          INVERSIÓN
+        </h2>
+
+
+        <div class="mt-16 grid gap-12 md:grid-cols-2">
+
+          <article
+            class="border-t border-white/35 pt-7"
+          >
+
+            <p
+              class="text-[10px] font-semibold tracking-[.18em] text-white/70"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              PROPUESTA 01
+            </p>
+
+            <p
+              class="mt-5 text-sm text-white/70"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Diseño y ejecución
+            </p>
+
+            <p
+              class="serif mt-4 text-3xl"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              $ 4.321.000.-
+            </p>
+
+          </article>
+
+
+          <article
+            class="border-t border-white/35 pt-7"
+          >
+
+            <p
+              class="text-[10px] font-semibold tracking-[.18em] text-white/70"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              PROPUESTA 02
+            </p>
+
+            <p
+              class="mt-5 text-sm text-white/70"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              Diseño y ejecución
+            </p>
+
+            <p
+              class="serif mt-4 text-3xl"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+            >
+              $ 4.821.000.-
+            </p>
+
+          </article>
+
+        </div>
+
+
+        <div
+          class="mt-16 border-y border-white/20 py-8"
+        >
+
+          <p
+            class="text-[10px] font-semibold tracking-[.2em] text-white/70"
+            style="
+              color: rgb(255, 255, 255);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 17px;
+            "
+          >
+            CONSIDERACIONES
+          </p>
+
+        </div>
+
+
+        <div class="mt-14 max-w-none">
+
+            <p
+              class="mt-5 text-base leading-7 text-white/85"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 17px;
+              "
+          >
+            Valores netos, si desea factura se debe agregar IVA.<br>
+            El presente documento tiene una validez de 10 días hábiles.<br>
+            Una vez aprobado el presupuesto se entregará documento con formas de pago y cronograma estimativo de trabajo.<br>
+            No incluye mantención posterior a la instalación del proyecto completo.
+          </p>
+          
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================= -->
+    <!-- CIERRE / LOGO -->
+    <!-- ======================================================= -->
+
+    <section
+      id="cierre"
+      class="editorial-section relative w-full aspect-square overflow-hidden bg-[#242421]"
+    >
+
+      <img
+        loading="lazy"
+        class="absolute inset-0 h-full w-full object-cover"
+        src="img/logo.jpeg"
+        alt="Minetto Estudio"
+      >
+
+      <div class="image-dark absolute inset-0"></div>
+
+      <footer
+        class="relative z-10 flex h-full w-full items-end px-7 py-16 sm:px-12 lg:px-20 text-white"
+      >
+
+        <div
+          class="flex flex-wrap items-end gap-10"
+        >
+
+          <div>
+
+            <p
+              class="text-[11px] font-semibold tracking-[.22em]"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 700;
+              "
+            ></p>
+
+          </div>
+
+        </div>
+
+      </footer>
+
+    </section>
+
+  </main>
+
+
+  <!-- ========================================================= -->
+  <!-- BOTONES -->
+  <!-- ========================================================= -->
+
+  <div
+    class="fixed bottom-5 right-5 z-20 flex flex-wrap justify-end gap-2"
+  >
+
+    <a
+      class="bg-[#242421] px-4 py-3 text-xs font-semibold text-white shadow-lg transition hover:bg-[#596751] focus:outline-none focus:ring-2 focus:ring-[#7f8e75]"
+      href="#propuesta-01"
+      style="
+        background: rgb(36, 36, 33);
+        color: rgb(255, 255, 255);
+        font-weight: 600;
+        font-style: normal;
+        font-size: 17px;
+      "
+    >
+      Ver propuesta 01
+    </a>
+
+
+    <a
+      class="bg-[#242421] px-4 py-3 text-xs font-semibold text-white shadow-lg transition hover:bg-[#9a7863] focus:outline-none focus:ring-2 focus:ring-[#9a7863]"
+      href="#propuesta-02"
+      style="
+        background: rgb(36, 36, 33);
+        color: rgb(255, 255, 255);
+        font-weight: 600;
+        font-style: normal;
+        font-size: 17px;
+      "
+    >
+      Ver propuesta 02
+    </a>
+
+
+    <a
+      class="hidden bg-[#242421] px-4 py-3 text-xs font-semibold text-white shadow-lg transition hover:bg-[#44443f] md:inline-block focus:outline-none focus:ring-2 focus:ring-[#777670]"
+      href="#comparacion"
+      style="
+        background: rgb(36, 36, 33);
+        color: rgb(255, 255, 255);
+        font-weight: 600;
+        font-style: normal;
+        font-size: 17px;
+      "
+    >
+      Comparar propuestas
+    </a>
+
+
+    <a
+      class="hidden bg-[#242421] px-4 py-3 text-xs font-semibold text-white shadow-lg transition hover:bg-[#44443f] lg:inline-block focus:outline-none focus:ring-2 focus:ring-[#777670]"
+      href="#inversion"
+      style="
+        background: rgb(36, 36, 33);
+        color: rgb(255, 255, 255);
+        font-weight: 600;
+        font-style: normal;
+        font-size: 17px;
+      "
+    >
+      Ir a inversión
+    </a>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT -->
+  <!-- ========================================================= -->
+
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+      const nav =
+        document.getElementById('side-nav');
+
+      const menuButton =
+        document.getElementById('menu-button');
+
+      const backdrop =
+        document.getElementById('menu-backdrop');
+
+
+      function closeMenu() {
+
+        nav.classList.remove('is-open');
+
+        backdrop.classList.remove('is-open');
+
+        menuButton.setAttribute(
+          'aria-expanded',
+          'false'
+        );
+
+      }
+
+
+      menuButton.addEventListener(
+        'click',
+        function () {
+
+          const open =
+            nav.classList.toggle('is-open');
+
+          backdrop.classList.toggle(
+            'is-open',
+            open
+          );
+
+          menuButton.setAttribute(
+            'aria-expanded',
+            String(open)
+          );
+
+        }
+      );
+
+
+      backdrop.addEventListener(
+        'click',
+        closeMenu
+      );
+
+
+      document
+        .querySelectorAll('.nav-link')
+        .forEach(function (link) {
+
+          link.addEventListener(
+            'click',
+            closeMenu
+          );
+
+        });
+
+
+      const sections =
+        Array.from(
+          document.querySelectorAll(
+            '.editorial-section'
+          )
+        );
+
+      const navLinks =
+        Array.from(
+          document.querySelectorAll(
+            '.nav-link'
+          )
+        );
+
+      const progressFill =
+        document.getElementById(
+          'progress-fill'
+        );
+
+      const progressLabel =
+        document.getElementById(
+          'progress-label'
+        );
+
+
+      function updateReadingState() {
+
+        const maxScroll =
+          document.documentElement.scrollHeight -
+          window.innerHeight;
+
+        const percent =
+          maxScroll > 0
+            ? Math.round(
+                (window.scrollY / maxScroll) * 100
+              )
+            : 0;
+
+        progressFill.style.height =
+          percent + '%';
+
+        progressLabel.textContent =
+          String(percent).padStart(2, '0') + '%';
+
+
+        let activeId =
+          sections[0].id;
+
+
+        sections.forEach(
+          function (section) {
+
+            if (
+              window.scrollY >=
+              section.offsetTop -
+              window.innerHeight * 0.38
+            ) {
+
+              activeId =
+                section.id;
+
+            }
+
+          }
+        );
+
+
+        navLinks.forEach(
+          function (link) {
+
+            link.classList.toggle(
+              'active',
+              link.getAttribute('href') ===
+              '#' + activeId
+            );
+
+          }
+        );
+
+      }
+
+
+      window.addEventListener(
+        'scroll',
+        updateReadingState,
+        { passive: true }
+      );
+
+
+      window.addEventListener(
+        'resize',
+        updateReadingState
+      );
+
+
+      updateReadingState();
+
+    });
+
+  </script>
+
+
+</body>
+</html>
